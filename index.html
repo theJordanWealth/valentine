@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS STYLES */
+        body {
+            background-color: #fce4ec; /* Light pink background */
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Prevents scrollbars when button moves */
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #d81b60;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .gif-container img {
+            width: 200px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative; /* Important for the No button movement */
+            height: 60px; /* Reserve space */
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            font-family: 'Fredoka One', cursive;
+        }
+
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+            box-shadow: 0 5px 0 #388e3c;
+        }
+
+        #yesBtn:active {
+            transform: translateY(5px);
+            box-shadow: none;
+        }
+
+        #noBtn {
+            background-color: #ef5350;
+            color: white;
+            box-shadow: 0 5px 0 #d32f2f;
+            position: absolute; /* Allows it to move freely */
+        }
+
+        /* Hidden success message */
+        #success-message {
+            display: none;
+        }
+
+        /* Responsive typography */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            button { padding: 10px 20px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="question-screen">
+            <h1 id="main-text">Francisca, will you be my Valentine?</h1>
+            
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnJvN21wbm9tcW94Y2R1bGZ1aXJqZ254OGljNHJ5YnN1aG14ZG5tcyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Animal Asking">
+            </div>
+
+            <div class="btn-container">
+                <button id="yesBtn">Yes</button>
+                <button id="noBtn">No</button>
+            </div>
+            
+            <p style="font-size: 0.8rem; color: #aaa; margin-top: 10px;">"No" seems a bit shy...</p>
+        </div>
+
+        <div id="success-message">
+            <h1>YAY! 💖</h1>
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/KCqa0x9y2XfDq/giphy.gif?cid=ecf05e47ok43a056a0q6b7372m0272719602509176963283&rid=giphy.gif" alt="Celebration">
+            </div>
+            <p>See you on the 14th! 🌹</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionScreen = document.getElementById('question-screen');
+        const successMessage = document.getElementById('success-message');
+        const container = document.querySelector('.container');
+
+        // Logic for the "No" button running away
+        const moveButton = () => {
+            // Get the window dimensions
+            const containerRect = container.getBoundingClientRect();
+            
+            // Calculate random position within the visible window
+            // We use fixed positioning to let it break out of the container if needed, 
+            // or relative to the window to make it truly unclickable.
+            
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        };
+
+        // Event listeners for the "No" button (Desktop + Mobile)
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevent clicking on mobile
+            moveButton();
+        });
+        noBtn.addEventListener('click', moveButton); // Just in case they click fast
+
+        // Logic for the "Yes" button
+        yesBtn.addEventListener('click', () => {
+            questionScreen.style.display = 'none';
+            successMessage.style.display = 'block';
+            
+            // Launch Confetti!
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+            
+            // Fire more confetti after a delay
+            setTimeout(() => {
+                confetti({
+                    particleCount: 150,
+                    spread: 100,
+                    origin: { y: 0.6 }
+                });
+            }, 500);
+        });
+    </script>
+</body>
+</html>
